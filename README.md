@@ -1,3 +1,21 @@
+# WhatsApp link review and request classification
+
+This TypeScript application uses Baileys to review incoming messages from authorized WhatsApp groups. It checks whether a message is a request, detects repeated links and holds uncertain cases for review. Reader sessions collect messages. A separate sender handles approved forwarding.
+
+## Follow a message through the project
+
+1. Read the [project rules](PROJECT_CONSTITUTION.md) for the boundaries between readers and the sender.
+2. Start at the [application entry point](bot/index.ts) to see how the bot connects its services.
+3. Open the [rule engine](bot/services/ruleEngine.ts) to see how the application classifies messages.
+
+For a local review, use synthetic messages such as two copies of the same request or a short message with too little context. Check for duplicates and held cases in an isolated test environment. Keep live sessions, private chat history and production data out of test fixtures.
+
+---
+
+## Baileys library reference
+
+The material below documents the upstream library. The application code for this repository starts in `bot/`.
+
 <h1 align='center'><img alt="Baileys logo" src="https://raw.githubusercontent.com/WhiskeySockets/Baileys/refs/heads/master/Media/logo.png" height="75"/></h1>
 
 <div align='center'>Baileys is a WebSockets-based TypeScript library for interacting with the WhatsApp Web API.</div>
@@ -1269,7 +1287,7 @@ The `'frame'` is what the message received is, it has three components:
 - `tag` -- what this frame is about (eg. message will have 'message')
 - `attrs` -- a string key-value pair with some metadata (contains ID of the message usually)
 - `content` -- the actual data (eg. a message node will have the actual message content in it)
-- read more about this format [here](/src/WABinary/readme.md)
+- read more about this format [here](src/WABinary)
 
 ### Register a Callback for Websocket Events
 
