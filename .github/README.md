@@ -1,3 +1,21 @@
+# WhatsApp link review and request classification
+
+This TypeScript application uses Baileys to review incoming messages from authorized WhatsApp groups. It checks whether a message is a request, detects repeated links and holds uncertain cases for review. Reader sessions collect messages. A separate sender handles approved forwarding.
+
+## Follow a message through the project
+
+1. Read the [project rules](https://github.com/khalilalkhwolani/wa-bot/blob/main/PROJECT_CONSTITUTION.md) for the boundaries between readers and the sender.
+2. Start at the [application entry point](https://github.com/khalilalkhwolani/wa-bot/blob/main/bot/index.ts) to see how the bot connects its services.
+3. Open the [rule engine](https://github.com/khalilalkhwolani/wa-bot/blob/main/bot/services/ruleEngine.ts) to see how the application classifies messages.
+
+For a local review, use synthetic messages such as two copies of the same request or a short message with too little context. Check for duplicates and held cases in an isolated test environment. Keep live sessions, private chat history and production data out of test fixtures.
+
+---
+
+## Baileys library reference
+
+The material below documents the upstream library. The application code for this repository starts in `bot/`.
+
 <h1><img alt="Baileys logo" src="https://raw.githubusercontent.com/WhiskeySockets/Baileys/refs/heads/master/Media/logo.png" height="75"/></h1>
 
 
